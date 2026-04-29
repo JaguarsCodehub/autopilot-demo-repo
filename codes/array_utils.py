@@ -1,27 +1,21 @@
-def find_second_largest(arr: list[int]) -> int:
+def binary_search(arr: list[int], target: int) -> int:
     """
-    Find the second largest element in an array.
+    Perform binary search on a sorted array to find the index of the target.
 
     Args:
-        arr (list[int]): A list of integers.
+        arr (list[int]): A sorted list of integers.
+        target (int): The integer to search for.
 
     Returns:
-        int: The second largest integer in the list.
-
-    Raises:
-        ValueError: If the list has fewer than 2 unique elements.
+        int: The index of the target if found, otherwise -1.
     """
-    if len(arr) < 2:
-        raise ValueError("Array must contain at least two unique elements.")
-
-    first, second = float('-inf'), float('-inf')
-    for number in arr:
-        if number > first:
-            first, second = number, first
-        elif first > number > second:
-            second = number
-
-    if second == float('-inf'):
-        raise ValueError("Array must contain at least two unique elements.")
-
-    return second
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
